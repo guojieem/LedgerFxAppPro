@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.ledgerfx.controller.MainController"
+            stylesheets="@../css/main.css"
+            style="-fx-background-color: #f7fafc;">
+
+    <!-- 顶部导航栏 -->
+    <top>
+        <VBox style="-fx-background-color: white; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 2);">
+            <HBox style="-fx-padding: 15 20; -fx-spacing: 20;" alignment="CENTER_LEFT">
+                <!-- Logo和标题 -->
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="💰" style="-fx-font-size: 24px;"/>
+                    <Label text="个人记账系统"
+                           style="-fx-text-fill: #4a5568; -fx-font-size: 20px; -fx-font-weight: bold;">
+                        <font>
+                            <Font name="System Bold" size="20.0"/>
+                        </font>
+                    </Label>
+                </HBox>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <!-- 用户信息 -->
+                <HBox spacing="10" alignment="CENTER_RIGHT">
+                    <Label fx:id="userNameLabel" text="未登录"
+                           style="-fx-text-fill: #4a5568; -fx-font-weight: bold;"/>
+                    <Button fx:id="logoutButton" text="退出登录"
+                            style="-fx-background-color: #f56565; -fx-text-fill: white; -fx-background-radius: 10; -fx-padding: 5 15; -fx-font-weight: bold;"/>
+                </HBox>
+            </HBox>
+
+            <!-- 导航菜单 -->
+            <HBox style="-fx-background-color: #edf2f7; -fx-padding: 0 20;" spacing="2">
+                <Button fx:id="dashboardButton" text="仪表盘"
+                        styleClass="nav-button"
+                        onAction="#showDashboard"/>
+
+                <Button fx:id="transactionButton" text="交易记录"
+                        styleClass="nav-button"
+                        onAction="#showTransactionView"/>
+
+                <Button fx:id="categoryButton" text="分类管理"
+                        styleClass="nav-button"
+                        onAction="#showCategoryView"/>
+
+                <Button fx:id="analysisButton" text="统计分析"
+                        styleClass="nav-button"
+                        onAction="#showAnalysisView"/>
+
+                <Button fx:id="exportButton" text="数据导出"
+                        styleClass="nav-button"
+                        onAction="#showExportView"/>
+
+                <Button fx:id="settingButton" text="系统设置"
+                        styleClass="nav-button"
+                        onAction="#showSettingView"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- 中心内容区域 -->
+    <center>
+        <StackPane style="-fx-padding: 20;">
+            <Label text="欢迎使用个人记账系统" style="-fx-font-size: 24px; -fx-text-fill: #a0aec0;"/>
+        </StackPane>
+    </center>
+
+    <!-- 底部状态栏 -->
+    <bottom>
+        <HBox style="-fx-background-color: white; -fx-padding: 10 20; -fx-border-color: #e2e8f0; -fx-border-width: 1 0 0 0;"
+              spacing="10" alignment="CENTER_LEFT">
+            <Label text="状态：" style="-fx-text-fill: #718096;"/>
+            <Label fx:id="statusLabel" text="系统就绪" style="-fx-text-fill: #48bb78;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="versionLabel" text="版本 1.0.0" style="-fx-text-fill: #718096;"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>
